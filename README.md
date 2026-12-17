@@ -1,30 +1,19 @@
-# Portfolio Website
+# Wenglei Wu’s portfolio
 
-This is a portfolio website built with Next.js and Tailwind CSS. It showcases your skills, projects, and achievements in an elegant and responsive design.
+[www.wuwenglei.com](https://www.wuwenglei.com) is a Next.js portfolio for robotics, computer vision and software projects.
 
-## Installation
+## Local development
 
-1. Clone the repository: `git clone https://github.com/judygab/nextjs-portfolio.git`
-2. Navigate to the project directory: `cd portfolio-website`
-3. Install the dependencies: `npm install`
+Run `npm ci` and `npm run dev`, then open [localhost:3000](http://localhost:3000).
+Use `npm run lint` and `npm run build` to check a change. Run `npm start` to preview the production build locally.
 
-## Usage
+The contact form posts JSON to `/api/send`. The route reads `MessageAPIKey` on the server. The rest of the site builds without credentials. Mock the response when testing the form to avoid sending a real message.
 
-1. Start the development server: `npm run dev`
-2. Open your browser and visit `http://localhost:3000` to view the website.
+## Updating content
 
-## Dependencies
+- Edit the introduction, research, publication and project list in `src/app/components`.
+- Replace `public/Wenglei-Wu-CV.pdf` with a public copy to update the download.
+- The handover and study illustrations are conceptual drawings. The three equal panels in `public/images/studies.webp` correspond to motion forecasting, manipulation safety and reconstruction, from left to right.
+- DM Sans and Newsreader are self-hosted Latin variable fonts from Fontsource. Their SIL Open Font Licenses are in `src/app/fonts`.
 
-The following dependencies are required for this project:
-
-- Next.js: A React framework for server-side rendering and static site generation.
-- Tailwind CSS: A highly customizable CSS framework.
-- React: A JavaScript library for building user interfaces.
-- React Icons: A collection of popular icons for React projects.
-- TypeScript: A typed superset of JavaScript that compiles to plain JavaScript.
-- Resend: Resend is the email API for developers.
-
-## License
-
-This project is licensed under the [MIT License](https://opensource.org/licenses/MIT). Feel free to use, modify, and distribute the code as per the terms of the license.
-
+The original [portfolio template](https://github.com/judygab/nextjs-portfolio) by Judy Gab is distributed under the [MIT License](LICENSE).

@@ -1,128 +1,80 @@
 "use client";
-import React, { useState, useRef } from "react";
-import ProjectCard from "./ProjectCard";
-import ProjectTag from "./ProjectTag";
-import { motion, useInView } from "framer-motion";
 
-const projectsData = [
+import { useState } from "react";
+import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
+
+const projects = [
   {
-    id: 1,
-    title: "Imbalanced Learning Regression",
-    description: "A Python implementation of different sampling techniques for Regression. Useful for prediction problems where regression is applicable, but the values in the interest of predicting are rare or uncommon.",
-    image: "/images/projects/imbalanced-learning-regression/distribution-demo.png",
-    tag: ["All", "Research", "Dev"],
-    gitUrl: "https://github.com/paobranco/ImbalancedLearningRegression?tab=readme-ov-file",
-    previewUrl: "https://imbalanced-learning-regression.com",
+    title: "Garment simulation on moving bodies",
+    category: "Research",
+    description: "A 62-case benchmark comparing IPC and XPBD for cloth simulation, including stretch, penetration and runtime.",
+    links: { Code: "https://github.com/wuwenglei/cloth3d-ipc-xpbd" },
   },
   {
-    id: 2,
-    title: "Case Study of Shared Bike Demand in Washington, D.C.",
-    description: "Comparative Analysis of Statistical, Machine Learning, and Deep Learning Models for Shared Bike Demand Prediction: a case study in Washington, D.C.",
-    image: "/images/projects/bl-lyft/od-line.png",
-    tag: ["All", "Research"],
-    gitUrl: "/",
-    previewUrl: "https://faint-cruiser-a03.notion.site/Comparative-Analysis-of-Statistical-Machine-Learning-and-Deep-Learning-Models-for-Shared-Bike-Dema-1489e1ed0e7080a482dfcb1381d3d816",
+    title: "Object detection in low light",
+    category: "Research",
+    description: "I tested four image enhancement methods and trained Zero-DCE and YOLOv5 together on low-light images.",
+    links: { Report: "https://faint-cruiser-a03.notion.site/Towards-a-Fast-and-Lightweight-End-to-End-Enhancement-and-Detection-Model-for-Improved-Object-Detect-1489e1ed0e70808f9664fb8c538e6e59?pvs=4" },
   },
   {
-    id: 3,
-    title: "Object Detection in the Low-Light Environment",
-    description: "Towards a Fast and Lightweight End-to-End Enhancement and Detection Model for Improved Object Detection in the Low-Light Environment.",
-    image: "/images/projects/bl-microsoft/comparison-original-dce-car.png",
-    tag: ["All", "Research"],
-    gitUrl: "/",
-    previewUrl: "https://faint-cruiser-a03.notion.site/Towards-a-Fast-and-Lightweight-End-to-End-Enhancement-and-Detection-Model-for-Improved-Object-Detect-1489e1ed0e70808f9664fb8c538e6e59?pvs=4",
+    title: "Bike sharing in Washington, D.C.",
+    category: "Research",
+    description: "A comparison of statistical models, machine learning and deep learning for forecasting bike demand.",
+    links: { Report: "https://faint-cruiser-a03.notion.site/Comparative-Analysis-of-Statistical-Machine-Learning-and-Deep-Learning-Models-for-Shared-Bike-Dema-1489e1ed0e7080a482dfcb1381d3d816" },
   },
   {
-    id: 4,
-    title: "Receipt Auto Record System by GCP AI",
-    description: "Effortlessly automate receipt recording with GCP AI: Let our AI-powered system do the work as it accurately identifies and records every line item and quantity from your receipts.",
-    image: "/images/projects/atlas-madness/original.png",
-    tag: ["All", "Dev"],
-    gitUrl: "https://github.com/Remi09UT/bookkeeping",
-    previewUrl: "https://devpost.com/software/receipt-auto-record-system-by-gcp-ai",
+    title: "Automated receipt bookkeeping",
+    category: "Software",
+    description: "A tool that extracts items and quantities from receipts using Google Cloud. Runner-up at the Atlas Madness Hackathon.",
+    links: {
+      Code: "https://github.com/Remi09UT/bookkeeping",
+      Devpost: "https://devpost.com/software/receipt-auto-record-system-by-gcp-ai",
+    },
   },
   {
-    id: 5,
-    title: "SaaS - My Store",
-    description: "An all-inclusive personal store management platform.",
-    image: "/images/projects/saas-my-store/transaction-list.png",
-    tag: ["All", "Dev"],
-    gitUrl: "/",
-    previewUrl: "https://my-store.wuwenglei.com",
-  },
-  {
-    id: 6,
-    title: "Coming Soon",
-    description: "More projects are coming soon ...",
-    image: "/images/projects/coming-soon/coming-soon.png",
-    tag: ["All"],
-    gitUrl: "/",
-    previewUrl: "/",
+    title: "My Store",
+    category: "Software",
+    description: "A web app for managing a small store and keeping track of transactions.",
+    links: { Website: "https://my-store.wuwenglei.com" },
   },
 ];
 
-const ProjectsSection = () => {
-  const [tag, setTag] = useState("All");
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-
-  const handleTagChange = (newTag) => {
-    setTag(newTag);
-  };
-
-  const filteredProjects = projectsData.filter((project) =>
-    project.tag.includes(tag)
-  );
-
-  const cardVariants = {
-    initial: { y: 50, opacity: 0 },
-    animate: { y: 0, opacity: 1 },
-  };
+export default function ProjectsSection() {
+  const [category, setCategory] = useState("All");
+  const visible = projects.filter((project) => category === "All" || category === project.category);
 
   return (
-    <section id="projects">
-      <h2 className="text-center text-4xl font-bold text-white mt-4 mb-8 md:mb-12">
-        My Projects
-      </h2>
-      <div className="text-white flex flex-row justify-center items-center gap-2 py-6">
-        <ProjectTag
-          onClick={handleTagChange}
-          name="All"
-          isSelected={tag === "All"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Research"
-          isSelected={tag === "Research"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Dev"
-          isSelected={tag === "Dev"}
-        />
+    <section id="projects" className="section" aria-labelledby="projects-heading">
+      <div className="section-head">
+        <h2 id="projects-heading">Other projects</h2>
+        <div className="filters" role="group" aria-label="Filter projects">
+          {["All", "Research", "Software"].map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={name === category}
+              onClick={() => setCategory(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
       </div>
-      <ul ref={ref} className="grid md:grid-cols-3 gap-8 md:gap-12">
-        {filteredProjects.map((project, index) => (
-          <motion.li
-            key={index}
-            variants={cardVariants}
-            initial="initial"
-            animate={isInView ? "animate" : "initial"}
-            transition={{ duration: 0.3, delay: index * 0.4 }}
-          >
-            <ProjectCard
-              key={project.id}
-              title={project.title}
-              description={project.description}
-              imgUrl={project.image}
-              gitUrl={project.gitUrl}
-              previewUrl={project.previewUrl}
-            />
-          </motion.li>
+      <ul className="projects" aria-live="polite">
+        {visible.map(({ title, description, links }) => (
+          <li key={title}>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            <div className="links">
+              {Object.entries(links).map(([label, href]) => (
+                <a key={label} href={href} aria-label={`${label} for ${title}`}>
+                  {label} <ArrowUpRightIcon />
+                </a>
+              ))}
+            </div>
+          </li>
         ))}
       </ul>
     </section>
   );
-};
-
-export default ProjectsSection;
+}
