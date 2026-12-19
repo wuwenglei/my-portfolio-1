@@ -21,7 +21,7 @@ export default function ResearchSection() {
             <figcaption>Mean wrist error at first contact</figcaption>
             {[
               ["Motion only", 14.58],
-              ["+ Object center", 10.03],
+              ["+ Object center", 10.22],
               ["+ Object geometry", 9.71],
             ].map(([label, error]) => (
               <div key={label}>
