@@ -34,7 +34,7 @@ h3 { color: var(--ink); font-size: 1.34rem; font-weight: 625; line-height: 1.24;
 .skip { position: absolute; left: 1rem; top: -8rem; background: white; padding: .75rem; z-index: 1; }
 .skip:focus { top: 1rem; }
 
-.profile, .study, #contact {
+.profile, .study, .lab-projects, #contact {
   display: grid;
   grid-template-columns: var(--columns);
   column-gap: var(--gutter);
@@ -50,11 +50,14 @@ nav svg { vertical-align: -.11em; margin-left: -.08rem; }
 .bio { grid-column: 2; grid-row: 1 / 3; font-size: 1.1rem; line-height: 1.56; }
 .bio > * + * { margin-top: 1.25rem; }
 .personal { color: var(--muted); font-size: .96rem; line-height: 1.5; margin-top: 1.4rem; }
-p, .research-summary { text-wrap: pretty; }
+p { text-wrap: pretty; }
+.lab-projects { align-items: baseline; margin-bottom: 1.75rem; }
+.lab-projects h3 { font-size: 1.07rem; font-weight: 550; letter-spacing: -.01em; }
+.lab-projects .links { margin-top: 0; gap: .35rem 1.65rem; }
 .note-link {
-  display: inline;
   text-align: left;
-  font-size: inherit;
+  padding-block: .2rem;
+  font-size: 1rem;
   text-decoration: underline dotted;
   text-decoration-color: #7f9eb2;
   text-decoration-thickness: 1px;
@@ -145,7 +148,7 @@ dialog {
 }
 dialog::backdrop { background: rgb(16 28 36 / 55%); }
 .note-body { padding: clamp(1.4rem, 5vw, 2.4rem); font-size: 1rem; }
-.note-body h2 { padding-right: 2rem; font-size: 1.9rem; }
+.note-body h2 { margin: 0; padding-right: 2rem; font-size: 1.9rem; }
 .note-body p { margin-top: 1rem; }
 .note-body button { position: absolute; top: .65rem; right: .65rem; padding: .5rem; line-height: 1; }
 .note-body svg { width: 1.5rem; height: 1.5rem; }
@@ -156,7 +159,7 @@ dialog::backdrop { background: rgb(16 28 36 / 55%); }
 }
 @media (max-width: 760px) {
   body { width: min(100% - 2.5rem, 36rem); font-size: 1rem; }
-  .profile, .study, #contact, .pair, .software li { grid-template-columns: minmax(0, 1fr); }
+  .profile, .study, .lab-projects, #contact, .pair, .software li { grid-template-columns: minmax(0, 1fr); }
   .profile { padding: 2.6rem 0 2rem; gap: 1.5rem; }
   h1 { font-size: 2.85rem; }
   .identity > p { margin-top: .2rem; }
@@ -167,6 +170,7 @@ dialog::backdrop { background: rgb(16 28 36 / 55%); }
   main > section { padding: 2rem 0; }
   main h2 { margin-bottom: 1.3rem; font-size: 1.9rem; }
   h3 { font-size: 1.25rem; overflow-wrap: anywhere; }
+  .lab-projects { row-gap: .45rem; margin-bottom: 1.45rem; }
   .study { row-gap: 1rem; }
   .study + .study { margin-top: 2rem; }
   .study .figure { max-width: 27rem; justify-self: center; }

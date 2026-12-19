@@ -1,4 +1,5 @@
 import Profile from "./components/Profile";
+import ProjectNote from "./components/ProjectNote";
 import Motion from "./components/Motion";
 import Publication from "./components/Publication";
 import ProjectsSection from "./components/ProjectsSection";
@@ -12,6 +13,13 @@ export default function Home() {
       <main>
         <section id="research" aria-labelledby="research-title">
           <h2 id="research-title">Selected research</h2>
+          <div className="lab-projects">
+            <h3>Human Sensing Lab</h3>
+            <div className="links">
+              <ProjectNote topic="safety">Robot safety in simulation</ProjectNote>
+              <ProjectNote topic="avatars">3D human motion from video</ProjectNote>
+            </div>
+          </div>
           <Motion />
           <Publication />
         </section>

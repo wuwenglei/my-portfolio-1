@@ -13,7 +13,7 @@ The contact form posts JSON to `/api/send`. The route reads `MessageAPIKey` on t
 
 The components live in `src/app/components`.
 
-- `Profile.jsx` contains the bio and personal links. `ProjectNote.jsx` holds the two lab project descriptions that open from the bio.
+- `Profile.jsx` contains the bio and personal links. `ProjectNote.jsx` holds the two lab project descriptions that open from Selected research.
 - `Motion.jsx` shows mean wrist errors at first contact. The comparison uses three training runs per model and 136 recordings of a held-out participant.
 - `Publication.jsx` and `ProjectsSection.jsx` use the original project images in `public/images/projects`. The resampling plot comes from the web app. The other two images show low-light detection outputs and Capital Bikeshare trips. Each links to its original full-size file.
 - `public/Wenglei-Wu-CV.pdf` is the public CV. Its contact link points to `#contact`.

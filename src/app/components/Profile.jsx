@@ -1,5 +1,4 @@
 import { ArrowDownTrayIcon } from "@heroicons/react/24/outline";
-import ProjectNote from "./ProjectNote";
 
 export default function Profile() {
   return (
@@ -19,25 +18,22 @@ export default function Profile() {
 
       <div className="bio">
         <p>
-          I’m a master’s student at Carnegie Mellon University’s{" "}
-          <a href="https://www.ri.cmu.edu/">Robotics Institute</a>, advised by{" "}
-          <a href="https://www.cs.cmu.edu/~ftorre/">Prof. Fernando De la Torre</a>{" "}
+          I’m pursuing an{" "}
+          <a href="https://www.ri.cmu.edu/education/graduate/msr/">M.S. in Robotics</a>{" "}
+          at Carnegie Mellon University. I work with my advisor,{" "}
+          <a href="https://www.cs.cmu.edu/~ftorre/">Prof. Fernando De la Torre</a>,
           in the <a href="https://www.cmu.edu/cs/humansensing/">Human Sensing Lab</a>.
         </p>
-        <div className="research-summary">
-          My research focuses on 3D computer vision and robot learning.
-          I use simulations to <ProjectNote topic="safety">test robot safety</ProjectNote>{" "}
-          when obstacles move into a robot arm’s path. I’ve also reconstructed{" "}
-          <ProjectNote topic="avatars">body and hand motion</ProjectNote>{" "}
-          from a single camera.
-        </div>
         <p>
-          I studied computer science at the{" "}
-          <a href="https://www.uottawa.ca/en">University of Ottawa</a>, where{" "}
+          My research interests span 3D computer vision, human-object
+          interaction, and robot learning.
+        </p>
+        <p>
+          I earned my B.Sc. in Computer Science from the{" "}
+          <a href="https://www.uottawa.ca/en">University of Ottawa</a>, where
+          I was fortunate to have{" "}
           <a href="https://paobranco.github.io/">Prof. Paula Branco</a>{" "}
-          supervised my undergraduate research. That work grew into an{" "}
-          <a href="#publication">open-source Python package</a> for training
-          models when the values we want to predict are rare.
+          as my undergraduate research advisor.
         </p>
       </div>
 
