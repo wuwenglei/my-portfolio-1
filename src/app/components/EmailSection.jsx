@@ -28,7 +28,7 @@ export default function EmailSection() {
   }
 
   return (
-    <section id="contact" className="section split" aria-labelledby="contact-heading">
+    <section id="contact" aria-labelledby="contact-heading">
       <div>
         <h2 id="contact-heading">Get in touch</h2>
         <p>
@@ -45,12 +45,12 @@ export default function EmailSection() {
           Subject
           <input name="subject" readOnly={sending} required />
         </label>
-        <label>
+        <label className="message-field">
           Message
           <textarea name="message" rows={4} readOnly={sending} required />
         </label>
-        <div>
-          <button type="submit" className="button" disabled={sending}>
+        <div className="form-actions">
+          <button type="submit" className="send" disabled={sending}>
             {sending ? "Sending…" : "Send message"} <ArrowRightIcon />
           </button>
           <p role="status">

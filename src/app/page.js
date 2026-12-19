@@ -1,26 +1,27 @@
-import Navbar from "./components/Navbar";
-import HeroSection from "./components/HeroSection";
-import ResearchSection from "./components/ResearchSection";
+import Profile from "./components/Profile";
+import Motion from "./components/Motion";
 import Publication from "./components/Publication";
 import ProjectsSection from "./components/ProjectsSection";
-import Background from "./components/Background";
 import EmailSection from "./components/EmailSection";
-import Footer from "./components/Footer";
 
 export default function Home() {
   return (
     <>
-      <a className="skip" href="#about">Skip to content</a>
-      <Navbar />
-      <main className="wrap">
-        <HeroSection />
-        <ResearchSection />
-        <Publication />
+      <a className="skip" href="#research">Skip to selected work</a>
+      <Profile />
+      <main>
+        <section id="research" aria-labelledby="research-title">
+          <h2 id="research-title">Selected research</h2>
+          <Motion />
+          <Publication />
+        </section>
         <ProjectsSection />
-        <Background />
         <EmailSection />
       </main>
-      <Footer />
+      <footer>
+        <span>Wenglei Wu</span>
+        <a href="#about">Back to top ↑</a>
+      </footer>
     </>
   );
 }

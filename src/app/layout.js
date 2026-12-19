@@ -16,9 +16,9 @@ const serif = localFont({
 });
 
 export const metadata = {
-  title: "Wenglei Wu | Robotics and 3D Computer Vision",
+  title: "Wenglei Wu",
   description:
-    "Wenglei Wu is a robotics master’s student at Carnegie Mellon University. Explore his work in 3D vision, human motion modeling, robot learning and software engineering.",
+    "I’m Wenglei Wu, a master’s student in robotics at Carnegie Mellon University. I work on 3D computer vision and robot learning.",
 };
 
 export default function RootLayout({ children }) {

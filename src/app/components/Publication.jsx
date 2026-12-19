@@ -1,37 +1,35 @@
-import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
-
-const paper = "https://doi.org/10.1007/978-3-031-26422-1_48";
+import ProjectFigure from "./ProjectFigure";
 
 export default function Publication() {
   return (
-    <section id="publication" className="section split" aria-labelledby="paper-heading">
-      <h2 id="paper-heading">Publication</h2>
-      <article className="paper">
-        <p className="eyebrow">ECML PKDD 2022</p>
-        <h3>
-          <a href={paper}>
-            ImbalancedLearningRegression - A Python Package to Tackle the
-            Imbalanced Regression Problem
-          </a>
-        </h3>
-        <p><strong>Wenglei Wu</strong>, Nicholas Kunz, Paula Branco</p>
+    <article className="study" id="publication">
+      <ProjectFigure
+        src="/images/projects/imbalanced-learning-regression/distribution-demo.png"
+        width={1144}
+        height={480}
+        alt="The web app overlays the distribution of values before and after resampling."
+        sizes="(max-width: 720px) 90vw, 300px"
+      />
+      <div>
+        <h3>Imbalanced<wbr />Learning<wbr />Regression</h3>
+        <p className="byline">
+          Wenglei Wu, Nicholas Kunz and Paula Branco · ECML PKDD 2022
+        </p>
         <p>
-          We developed a Python package for regression problems where the
-          values of greatest interest are rare. I implemented four of its
-          eight resampling methods and later built a web app for people
-          to compare the methods without writing code.
+          Our package changes how often a model sees rare examples during
+          training. I implemented four of the eight resampling methods and
+          built a web app to compare them without writing code.
         </p>
         <div className="links">
-          <a href={paper}>Paper <ArrowUpRightIcon /></a>
-          <a href="https://github.com/paobranco/ImbalancedLearningRegression">
-            Code <ArrowUpRightIcon />
-          </a>
-          <a href="https://imbalancedlearningregression.readthedocs.io/en/latest/">
-            Documentation <ArrowUpRightIcon />
-          </a>
-          <a href="https://imbalanced-learning-regression.com">Web app <ArrowUpRightIcon /></a>
+          <a
+            href="https://doi.org/10.1007/978-3-031-26422-1_48"
+            aria-label="Paper, ImbalancedLearningRegression - A Python Package to Tackle the Imbalanced Regression Problem"
+          >Paper</a>
+          <a href="https://www.imbalanced-learning-regression.com/">Try the web app</a>
+          <a href="https://github.com/paobranco/ImbalancedLearningRegression" aria-label="Code for ImbalancedLearningRegression">Code</a>
+          <a href="https://imbalancedlearningregression.readthedocs.io/en/latest/">Documentation</a>
         </div>
-      </article>
-    </section>
+      </div>
+    </article>
   );
 }
