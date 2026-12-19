@@ -16,10 +16,10 @@ export default function Publication() {
         </h3>
         <p><strong>Wenglei Wu</strong>, Nicholas Kunz, Paula Branco</p>
         <p>
-          My honours project at the University of Ottawa focused on predicting
-          rare values. I implemented four of the package’s eight resampling
-          methods and later built a web app so people could try them without
-          writing code.
+          We developed a Python package for regression problems where the
+          values of greatest interest are rare. I implemented four of its
+          eight resampling methods and later built a web app for people
+          to compare the methods without writing code.
         </p>
         <div className="links">
           <a href={paper}>Paper <ArrowUpRightIcon /></a>

@@ -3,6 +3,7 @@ import HeroSection from "./components/HeroSection";
 import ResearchSection from "./components/ResearchSection";
 import Publication from "./components/Publication";
 import ProjectsSection from "./components/ProjectsSection";
+import Background from "./components/Background";
 import EmailSection from "./components/EmailSection";
 import Footer from "./components/Footer";
 
@@ -16,6 +17,7 @@ export default function Home() {
         <ResearchSection />
         <Publication />
         <ProjectsSection />
+        <Background />
         <EmailSection />
       </main>
       <Footer />

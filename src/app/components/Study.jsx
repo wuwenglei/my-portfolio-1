@@ -9,6 +9,7 @@ export default function Study({ id, title, context, summary, children }) {
   return (
     <article className="study">
       <div className={`illustration ${id}`} aria-hidden="true" />
+      <p className="study-context">{context}</p>
       <h3>
         <button
           type="button"

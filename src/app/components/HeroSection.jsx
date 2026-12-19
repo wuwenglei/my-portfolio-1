@@ -7,6 +7,7 @@ export default function HeroSection() {
       <div>
         <p className="eyebrow">Robotics &amp; 3D computer vision</p>
         <h1 id="name">Wenglei Wu</h1>
+        <p className="nickname">You can also call me Wen.</p>
         <p>
           I’m a master’s student at Carnegie Mellon University’s{" "}
           <a href="https://www.ri.cmu.edu/">Robotics Institute</a>. I work with{" "}
@@ -14,9 +15,9 @@ export default function HeroSection() {
           in the <a href="https://www.cmu.edu/cs/humansensing/">Human Sensing Lab</a>.
         </p>
         <p>
-          I study how robots can infer human intent from videos of people
-          interacting with objects. When someone reaches for a cup,
-          should a robot help, ask, or wait?
+          My research interests include 3D vision, human-object interaction
+          and robot learning. I studied computer science at the University
+          of Ottawa and worked as a software engineer before coming to CMU.
         </p>
         <div className="hero-actions">
           <a className="button" href="/Wenglei-Wu-CV.pdf" download>

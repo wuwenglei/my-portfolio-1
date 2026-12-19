@@ -9,13 +9,17 @@ export default function ResearchSection() {
           id="motion"
           title="Human motion forecasting"
           context="Learning for 3D Vision · CMU · 2026"
-          summary="How much does knowing the target object help predict where a person’s hand will be at first contact?"
+          summary="I found that an object’s center alone was nearly as useful as its full 3D shape for predicting wrist position at first contact."
         >
           <p>
-            Given ten frames of motion from the GRAB dataset, I predicted
-            the position of the wrist when the hand first touched an object.
-            I tested how the prediction changed when the model also knew
-            the object’s position or its full 3D geometry.
+            I built a forecasting pipeline using the GRAB motion capture
+            dataset. Given ten frames of a person reaching for an object,
+            I predicted where their wrist would be when their hand first
+            touched it.
+          </p>
+          <p>
+            I compared three inputs on 136 recordings of a participant
+            excluded from training. Each value averages three training runs.
           </p>
           <figure className="results">
             <figcaption>Mean wrist error at first contact</figcaption>
@@ -32,55 +36,50 @@ export default function ResearchSection() {
             ))}
           </figure>
           <p>
-            For a participant excluded from training, object position alone
-            explained 89.5% of the reduction in error. Can a model that
-            predicts a reach this way also tell whether the person intends
-            to drink from a cup or pass it to someone?
+            The object’s center accounted for 89.5% of the reduction in
+            wrist error. In a separate test on the validation set, I found
+            that predicting 3D joint positions directly gave more accurate
+            wrist trajectories than predicting and decoding motion codes.
           </p>
         </Study>
         <Study
           id="safety"
           title="Robot manipulation safety"
           context="Human Sensing Lab · CMU · Ongoing"
-          summary="A robot can finish a task even if it collides with something along the way. How can we test for that?"
+          summary="I built tests in simulation to measure how often a robot completes a task and how often it hits a moving obstacle."
         >
           <p>
-            Imagine a robot moving a bottle to a shelf as someone reaches
-            across its path. Checking whether the bottle arrived tells us
-            very little about the motion that got it there.
+            I evaluate vision-language-action models, which use camera
+            images and language instructions to control a robot arm.
+            In a pick-and-place task, I check whether the object reaches
+            its destination and whether a collision occurs along the way.
           </p>
           <p>
-            I study how vision-language-action policies respond to moving
-            obstacles in simulation. I track contact during the motion
-            separately from task completion and investigate how to use
-            these cases to improve a policy.
-          </p>
-          <p>
-            An important part of the evaluation is checking that the robot
-            can still complete the original task when the path is clear.
+            In some trials, the robot placed the object correctly despite
+            a collision. When I evaluate an updated model, I also repeat
+            the task with a clear path to check for any loss in performance.
           </p>
         </Study>
         <Study
           id="avatars"
           title="3D human reconstruction"
           context="Human Sensing Lab · CMU · 2025-2026"
-          summary="How can we reconstruct a person’s body and hands from a single camera and animate the resulting avatar?"
+          summary="I aligned body and hand motion captured by a single camera to animate 3D avatars, then smoothed the motion to reduce jitter."
         >
           <p>
-            Body and hand models estimate poses in different coordinate
-            systems. Combining their outputs directly can make the wrist
-            appear disconnected from the arm.
+            Our team built a system for creating avatars from a single
+            camera. I integrated CameraHMR’s body estimates and Hamba’s
+            hand estimates into a shared SMPL-X model.
           </p>
           <p>
-            I combined body estimates from CameraHMR and hand estimates
-            from Hamba in a shared SMPL-X model. I aligned the camera
-            parameters and adjusted the shoulders and elbows to bring the
-            wrists into alignment.
+            The two models used different camera parameters and coordinate
+            systems. I reconciled their estimates and adjusted shoulder and
+            elbow rotations so each hand met the arm at the wrist.
           </p>
           <p>
-            To reduce jitter, I smoothed rotations and camera parameters
-            over time and interpolated hand poses when a hand briefly
-            disappeared from view.
+            I smoothed joint rotations and camera motion across frames to
+            reduce jitter. When a hand briefly disappeared, I interpolated
+            its pose between the surrounding frames.
           </p>
         </Study>
       </div>

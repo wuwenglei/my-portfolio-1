@@ -32,8 +32,8 @@ export default function EmailSection() {
       <div>
         <h2 id="contact-heading">Get in touch</h2>
         <p>
-          I’d love to hear from you if you’re working on human motion,
-          3D vision or robot learning.
+          You can reach me here or on{" "}
+          <a href="https://www.linkedin.com/in/wenglei-wu-9ab2341b0/">LinkedIn</a>.
         </p>
       </div>
       <form method="post" onSubmit={send} onChange={() => !sending && setStatus("idle")}>

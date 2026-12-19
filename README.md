@@ -11,7 +11,7 @@ The contact form posts JSON to `/api/send`. The route reads `MessageAPIKey` on t
 
 ## Updating content
 
-- Edit the introduction, research, publication and project list in `src/app/components`.
+- Edit the introduction, research, publication and project list in `src/app/components`. The work history and personal interests are in `Background.jsx`.
 - Replace `public/Wenglei-Wu-CV.pdf` with a public copy to update the download.
 - The handover and study illustrations are conceptual drawings. The three equal panels in `public/images/studies.webp` correspond to motion forecasting, manipulation safety and reconstruction, from left to right.
 - DM Sans and Newsreader are self-hosted Latin variable fonts from Fontsource. Their SIL Open Font Licenses are in `src/app/fonts`.

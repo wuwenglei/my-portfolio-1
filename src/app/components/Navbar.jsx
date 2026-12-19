@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Bars2Icon, EnvelopeIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
-const sections = ["About", "Research", "Publication", "Projects", "Contact"];
+const sections = ["About", "Research", "Publication", "Projects", "Background", "Contact"];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
