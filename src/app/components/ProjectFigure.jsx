@@ -14,7 +14,7 @@ export default function ProjectFigure({ src, width, height, alt, sizes }) {
           event.preventDefault();
           modal.current.showModal();
         }}>
-        <Image src={src} width={width} height={height} alt={alt} sizes={sizes} />
+        <Image className="preview img-fluid" src={src} width={width} height={height} alt={alt} sizes={sizes} />
         <ArrowsPointingOutIcon aria-hidden="true" />
       </a>
       <dialog className="viewer" ref={modal} aria-label={alt} onClick={(event) => {

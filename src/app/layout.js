@@ -1,30 +1,32 @@
-import localFont from "next/font/local";
+import "@fontsource-variable/roboto";
+import "./theme.scss";
 import "./globals.css";
-
-const sans = localFont({
-  src: "./fonts/dm-sans.woff2",
-  variable: "--sans",
-  weight: "100 1000",
-  display: "swap",
-});
-
-const serif = localFont({
-  src: "./fonts/newsreader.woff2",
-  variable: "--serif",
-  weight: "200 800",
-  display: "swap",
-});
+import Navigation from "./components/Navigation";
+import EmailSection from "./components/EmailSection";
 
 export const metadata = {
-  title: "Wenglei Wu",
-  description:
-    "Wenglei Wu · Master of Science in Robotics · Carnegie Mellon University · Human Sensing Lab",
+  title: { default: "Wenglei Wu", template: "%s | Wenglei Wu" },
+  description: "Wenglei Wu · Robotics Institute · Carnegie Mellon University · Human Sensing Lab",
 };
 
+// al-folio's default layout and non-fixed footer, shared by both routes.
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
-      <body>{children}</body>
+    <html lang="en">
+      <body className="sticky-bottom-footer">
+        <a className="skip" href="#main">Skip to content</a>
+        <Navigation />
+        <main id="main" className="container mt-5">
+          {children}
+        </main>
+        <footer className="sticky-bottom">
+          <div className="container">
+            <span>© {new Date().getFullYear()} Wenglei Wu</span>
+            <a href="https://github.com/alshedivat/al-folio">al-folio</a>
+            <EmailSection />
+          </div>
+        </footer>
+      </body>
     </html>
   );
 }

@@ -32,7 +32,7 @@ export default function Appearance() {
   }
 
   return (
-    <button className="appearance" type="button" onClick={changeTheme}
+    <button id="light-toggle" className="appearance" type="button" onClick={changeTheme}
       aria-pressed={dark} aria-label="Dark mode" title={dark ? "Light mode" : "Dark mode"}>
       {dark ? <SunIcon aria-hidden="true" /> : <MoonIcon aria-hidden="true" />}
     </button>
