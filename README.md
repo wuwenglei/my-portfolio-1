@@ -13,9 +13,10 @@ The contact form posts JSON to `/api/send`. The route reads `MessageAPIKey` on t
 
 The components live in `src/app/components`.
 
-- `Profile.jsx` contains the bio and personal links. `ProjectNote.jsx` holds the two lab project descriptions that open from Selected research.
-- `Motion.jsx` shows mean wrist errors at first contact. The comparison uses three training runs per model and 136 recordings of a held-out participant.
-- `Publication.jsx` and `ProjectsSection.jsx` use the original project images in `public/images/projects`. The resampling plot comes from the web app. The other two images show low-light detection outputs and Capital Bikeshare trips. Each links to its original full-size file.
+- `Profile.jsx` contains the introduction, advisors and profile links. The personal section is in `src/app/page.js`. `Appearance.jsx` sets the color scheme.
+- `Publication.jsx` contains the paper, web app, code and documentation links. The figure comes from the resampling web app.
+- `ProjectsSection.jsx` contains the gallery, lab topics and coursework. Each gallery entry specifies its source image, dimensions, alternative text and links. `ProjectFigure.jsx` opens the full-size files from `public/images/projects`.
+- `Motion.jsx` shows mean wrist errors at first contact in the course project. The comparison uses three training runs per model and 136 recordings of a held-out participant.
 - `public/Wenglei-Wu-CV.pdf` is the public CV. Its contact link points to `#contact`.
 - DM Sans and Newsreader are self-hosted Latin variable fonts from Fontsource. Their SIL Open Font Licenses are in `src/app/fonts`.
 

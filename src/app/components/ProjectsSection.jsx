@@ -1,83 +1,114 @@
-import { ChevronDownIcon } from "@heroicons/react/24/outline";
+"use client";
+
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import ProjectFigure from "./ProjectFigure";
+import Motion from "./Motion";
+
+const projects = [
+  {
+    name: "Shared Bike Demand in Washington, D.C.",
+    src: "/images/projects/bl-lyft/od-line.png",
+    width: 2560,
+    height: 1289,
+    alt: "Capital Bikeshare trip origins and destinations in Washington, D.C.",
+    links: {
+      Report: "https://faint-cruiser-a03.notion.site/Comparative-Analysis-of-Statistical-Machine-Learning-and-Deep-Learning-Models-for-Shared-Bike-Dema-1489e1ed0e7080a482dfcb1381d3d816",
+    },
+  },
+  {
+    name: "Object Detection in the Low-Light Environment",
+    src: "/images/projects/bl-microsoft/comparison-original-dce-car.png",
+    width: 1280,
+    height: 720,
+    alt: "Car and airplane predictions before and after low-light enhancement",
+    links: {
+      Report: "https://faint-cruiser-a03.notion.site/Towards-a-Fast-and-Lightweight-End-to-End-Enhancement-and-Detection-Model-for-Improved-Object-Detect-1489e1ed0e70808f9664fb8c538e6e59?pvs=4",
+      Code: "https://github.com/wuwenglei/dce-yolov5",
+    },
+  },
+  {
+    name: "My Store",
+    src: "/images/projects/saas-my-store/transaction-list.png",
+    width: 2560,
+    height: 1439,
+    alt: "My Store voucher dashboard",
+    links: { Website: "https://my-store.wuwenglei.com" },
+  },
+  {
+    name: "Receipt Auto Record System by GCP AI",
+    src: "/images/projects/atlas-madness/original.png",
+    width: 1251,
+    height: 1251,
+    alt: "Atlas Madness hackathon poster, MongoDB on Google Cloud",
+    links: {
+      Devpost: "https://devpost.com/software/receipt-auto-record-system-by-gcp-ai",
+      Code: "https://github.com/Remi09UT/bookkeeping",
+    },
+  },
+];
 
 export default function ProjectsSection() {
-  return (
-    <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Other projects</h2>
-      <div className="pair">
-        <article>
-          <ProjectFigure
-            src="/images/projects/bl-microsoft/comparison-original-dce-car.png"
-            alt="A detector labels the same vehicle as a car in one image and an airplane in the brighter version."
-            width={1280}
-            height={720}
-            sizes="(max-width: 720px) 90vw, 450px"
-          />
-          <h3>Object detection in low light</h3>
-          <p>
-            In the brighter image on the left, the detector mistakes a car
-            for an airplane. I trained an image enhancer and a detector
-            together. On the ExDark dataset, detection improved for bicycles
-            and chairs, but mean average precision fell overall.
-          </p>
-          <div className="links">
-            <a
-              href="https://faint-cruiser-a03.notion.site/Towards-a-Fast-and-Lightweight-End-to-End-Enhancement-and-Detection-Model-for-Improved-Object-Detect-1489e1ed0e70808f9664fb8c538e6e59?pvs=4"
-              aria-label="Report on object detection in low light"
-            >Report</a>
-            <a href="https://github.com/wuwenglei/dce-yolov5" aria-label="Code for low-light detection with Zero-DCE and YOLOv5">Code</a>
-          </div>
-        </article>
+  const [selected, setSelected] = useState(0);
+  const current = projects[selected];
+  const preview = useRef(null);
 
-        <article>
-          <ProjectFigure
-            src="/images/projects/bl-lyft/od-line.png"
-            alt="A map of Washington, D.C. with arcs connecting the start and end stations of bike trips."
-            width={2560}
-            height={1289}
-            sizes="(max-width: 720px) 90vw, 500px"
-          />
-          <h3>Bike sharing in Washington, D.C.</h3>
-          <p>
-            Each arc connects a bike pickup to a return station. We compared
-            five models for predicting hourly departures at 30 Capital
-            Bikeshare stations.
-            XGBoost gave the most accurate forecasts.
-          </p>
-          <div className="links">
-            <a
-              href="https://faint-cruiser-a03.notion.site/Comparative-Analysis-of-Statistical-Machine-Learning-and-Deep-Learning-Models-for-Shared-Bike-Dema-1489e1ed0e7080a482dfcb1381d3d816"
-              aria-label="Report on bike sharing in Washington, D.C."
-            >Report</a>
-          </div>
-        </article>
-      </div>
-      <details className="software">
-        <summary>More software projects <ChevronDownIcon aria-hidden="true" /></summary>
-        <ul>
-          <li>
-            <a href="https://github.com/wuwenglei/cloth3d-ipc-xpbd">Garment simulation</a>
-            <p>
-              I helped build a 62-case benchmark for two cloth simulators.
-              I designed a test that drops a garment onto a body so we could
-              tell when a simulator caused cloth to pass through the body.
-            </p>
-          </li>
-          <li>
-            <a href="https://devpost.com/software/receipt-auto-record-system-by-gcp-ai">Receipt bookkeeping</a>
-            <p>
-              I built the <a href="https://github.com/Remi09UT/bookkeeping">backend</a>{" "}
-              for our hackathon project. It reads receipt images with
-              Google Document AI and stores the items in MongoDB.
-            </p>
-          </li>
-          <li>
-            <a href="https://my-store.wuwenglei.com">My Store</a>
-            <p>I built a web app for small store owners to record and review transactions.</p>
-          </li>
+  function selectProject(index, event) {
+    setSelected(index);
+    const frame = preview.current;
+    if (event.detail > 0 && frame.getBoundingClientRect().top < 0) {
+      frame.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  return (
+    <section id="projects" aria-labelledby="projects-title" className="wrap projects">
+      <h2 id="projects-title">Projects</h2>
+      <div className="project-group">
+        <h3><a href="https://www.cmu.edu/cs/humansensing/">Human Sensing Lab <ArrowUpRightIcon aria-hidden="true" /></a></h3>
+        <ul className="lab">
+          <li>Robot manipulation safety</li>
+          <li>3D human reconstruction</li>
         </ul>
-      </details>
+      </div>
+      <div className="gallery">
+        <div className="exhibit" ref={preview} id="project-preview"
+          aria-live="polite" aria-atomic="true">
+          <ProjectFigure {...current} sizes="(max-width: 780px) 92vw, 595px" />
+        </div>
+        <ul className="project-list" aria-label="Project images and resources">
+          {projects.map(({ name, links, src, width, height }, index) => (
+            <li key={name}>
+              <button className="select-project" type="button"
+                aria-pressed={selected === index} aria-controls="project-preview"
+                onClick={(event) => selectProject(index, event)}>
+                {name}
+                <Image src={src} width={width} height={height} sizes="72px" alt="" />
+              </button>
+              <div className="resources">
+                {Object.entries(links).map(([label, url]) => (
+                  <a key={label} href={url} aria-label={`${label} for ${name}`}>
+                    {label} <ArrowUpRightIcon aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="project-group">
+        <h3>Course projects</h3>
+        <div className="course-list">
+          <Motion />
+          <a className="cloth" href="https://github.com/wuwenglei/cloth3d-ipc-xpbd">
+            <span>Avatar-driven cloth benchmark</span>
+            <span>Physics-Based Animation</span>
+            <ArrowUpRightIcon aria-hidden="true" />
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

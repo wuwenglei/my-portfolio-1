@@ -1,11 +1,32 @@
+"use client";
+
 import Image from "next/image";
-import { ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
+import { useRef } from "react";
+import { ArrowsPointingOutIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
 export default function ProjectFigure({ src, width, height, alt, sizes }) {
+  const modal = useRef(null);
   return (
-    <a className="figure" href={src} aria-label={`View full image. ${alt}`}>
-      <Image src={src} width={width} height={height} alt={alt} sizes={sizes} />
-      <ArrowsPointingOutIcon aria-hidden="true" />
-    </a>
+    <>
+      <a className="figure" href={src} aria-label={`Enlarge image. ${alt}`} aria-haspopup="dialog"
+        onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+          event.preventDefault();
+          modal.current.showModal();
+        }}>
+        <Image src={src} width={width} height={height} alt={alt} sizes={sizes} />
+        <ArrowsPointingOutIcon aria-hidden="true" />
+      </a>
+      <dialog className="viewer" ref={modal} aria-label={alt} onClick={(event) => {
+        if (event.target === event.currentTarget) modal.current.close();
+      }}>
+        <form method="dialog">
+          <button type="submit" aria-label="Close image"><XMarkIcon aria-hidden="true" /></button>
+        </form>
+        <a href={src} aria-label="Open original image">
+          <Image src={src} alt={alt} width={width} height={height} unoptimized />
+        </a>
+      </dialog>
+    </>
   );
 }

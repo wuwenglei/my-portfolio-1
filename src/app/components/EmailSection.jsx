@@ -1,11 +1,26 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRightIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
 export default function EmailSection() {
   const [status, setStatus] = useState("idle");
   const sending = status === "sending";
+  const dialog = useRef(null);
+
+  useEffect(() => {
+    const contact = dialog.current;
+    function syncWithHash() {
+      if (location.hash === "#contact") {
+        if (!contact.open) contact.showModal();
+      } else {
+        contact.close();
+      }
+    }
+    syncWithHash();
+    window.addEventListener("hashchange", syncWithHash);
+    return () => window.removeEventListener("hashchange", syncWithHash);
+  }, []);
 
   async function send(event) {
     event.preventDefault();
@@ -28,42 +43,53 @@ export default function EmailSection() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-heading">
-      <div>
-        <h2 id="contact-heading">Get in touch</h2>
-        <p>
-          You can reach me here or on{" "}
-          <a href="https://www.linkedin.com/in/wenglei-wu-9ab2341b0/">LinkedIn</a>.
-        </p>
-      </div>
-      <form method="post" onSubmit={send} onChange={() => !sending && setStatus("idle")}>
-        <label>
-          Your email
-          <input type="email" name="email" autoComplete="email" readOnly={sending} required />
-        </label>
-        <label>
-          Subject
-          <input name="subject" readOnly={sending} required />
-        </label>
-        <label className="message-field">
-          Message
-          <textarea name="message" rows={4} readOnly={sending} required />
-        </label>
-        <div className="form-actions">
-          <button type="submit" className="send" disabled={sending}>
-            {sending ? "Sending…" : "Send message"} <ArrowRightIcon />
+    <>
+      <a className="contact" href="#contact">Get in touch <ArrowRightIcon aria-hidden="true" /></a>
+      <dialog ref={dialog} id="contact" aria-labelledby="contact-heading"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current.close();
+        }}
+        onClose={() => {
+          if (location.hash === "#contact") {
+            history.replaceState(history.state, "", location.pathname + location.search);
+          }
+        }}>
+        <div className="contact-body">
+          <button type="button" className="close" aria-label="Close contact form"
+            onClick={() => dialog.current.close()}>
+            <XMarkIcon aria-hidden="true" />
           </button>
-          <p role="status">
-            {status === "sent" && "Thanks for getting in touch. Your message was sent."}
-            {status === "error" && (
-              <>
-                Your message couldn’t be sent. Please try again or contact me on{" "}
-                <a href="https://www.linkedin.com/in/wenglei-wu-9ab2341b0/">LinkedIn</a>.
-              </>
-            )}
-          </p>
+          <h2 id="contact-heading">Get in touch</h2>
+          <form method="post" onSubmit={send} onChange={() => !sending && setStatus("idle")}>
+            <label>
+              Your email
+              <input type="email" name="email" autoComplete="email" readOnly={sending} required />
+            </label>
+            <label>
+              Subject
+              <input name="subject" readOnly={sending} required />
+            </label>
+            <label>
+              Message
+              <textarea name="message" rows={4} readOnly={sending} required />
+            </label>
+            <div>
+              <button type="submit" className="send" disabled={sending}>
+                {sending ? "Sending…" : "Send message"} <ArrowRightIcon aria-hidden="true" />
+              </button>
+              <p role="status">
+                {status === "sent" && "Message sent."}
+                {status === "error" && (
+                  <>
+                    Message failed. Please try again or use{" "}
+                    <a href="https://www.linkedin.com/in/wenglei-wu-9ab2341b0/">LinkedIn</a>.
+                  </>
+                )}
+              </p>
+            </div>
+          </form>
         </div>
-      </form>
-    </section>
+      </dialog>
+    </>
   );
 }

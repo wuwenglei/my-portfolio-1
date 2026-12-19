@@ -18,7 +18,7 @@ const serif = localFont({
 export const metadata = {
   title: "Wenglei Wu",
   description:
-    "I’m Wenglei Wu, a master’s student in robotics at Carnegie Mellon University. I work on 3D computer vision and robot learning.",
+    "Wenglei Wu · Master of Science in Robotics · Carnegie Mellon University · Human Sensing Lab",
 };
 
 export default function RootLayout({ children }) {
