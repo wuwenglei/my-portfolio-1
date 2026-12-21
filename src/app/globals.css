@@ -55,10 +55,8 @@ footer .contact svg { margin-left: .23rem; }
 .bio a:not(:first-child) { display: inline-block; }
 .post h2 { letter-spacing: -.025em; }
 .post > article > section { margin-top: 2.35rem; }
-#personal { display: grid; grid-template-columns: 1fr 128px; align-items: center; gap: 2rem; }
 #personal p { margin-bottom: .6rem; }
 #personal p:last-child { margin-bottom: 0; }
-.snow-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 55%; border-radius: .32rem; }
 .snow-photos { display: grid; grid-template-columns: 32fr 68fr; align-items: center; gap: 2rem; margin-bottom: 2rem; }
 .snow-photos figure, .gallery figure { margin: 0; }
 .snow-photos .figure, .gallery-grid .figure { border-radius: .3rem; }
@@ -258,8 +256,6 @@ footer .contact-body { text-align: left; }
   .projects h2.category { font-size: 1.4rem; flex-direction: column; }
   .snow-photos { grid-template-columns: 1fr; gap: 1.6rem; }
   .snow-photos figure:first-child { width: min(83%, 17rem); margin-inline: auto; }
-  #personal { display: block; }
-  .snow-thumb { display: inline-block; width: 8.5rem; margin-top: 1rem; }
   footer .container { flex-wrap: wrap; gap: .65rem; font-size: .82rem; }
   .course-project summary, .cloth { grid-template-columns: minmax(0,1fr) 1.1rem; gap: .2rem; }
   .course-list svg { grid-column: 2; grid-row: 1 / 3; }

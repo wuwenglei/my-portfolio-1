@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import Profile from "./components/Profile";
@@ -23,9 +22,6 @@ export default function Home() {
             {hasGallery && <p><Link href="/gallery">View gallery <ArrowRightIcon aria-hidden="true" /></Link></p>}
             <p>I’m also a <Link href="/snowboarding">CASI Level 1 snowboard instructor</Link>.</p>
           </div>
-          <Link href="/snowboarding" className="snow-thumb" aria-label="View my CASI certificate and photo with my examiner">
-            <Image src="/images/snowboarding/casi-1-examiner.webp" alt="" width={1080} height={1920} sizes="145px" />
-          </Link>
         </section>
       </article>
     </div>
