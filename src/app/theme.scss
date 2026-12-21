@@ -1,0 +1,16 @@
+// al-folio v1.2 / al_folio_core 1.0.15. See al-folio/LICENSE.
+// Keep upstream modules intact. Adjust the default link colors here.
+@use "al-folio/variables" with (
+  $max-content-width: 930px,
+  $purple-color: #086789,
+  $cyan-color: #78d2ed,
+  $black-color: #1f262b
+);
+@use "al-folio/base";
+@use "al-folio/themes";
+@use "al-folio/layout";
+@use "al-folio/typography";
+@use "al-folio/navbar";
+@use "al-folio/footer";
+@use "al-folio/publications";
+@use "al-folio/components";

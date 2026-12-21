@@ -1,23 +1,29 @@
-import HeroSection from "./components/HeroSection";
-import Navbar from "./components/Navbar";
-import AboutSection from "./components/AboutSection";
-import ProjectsSection from "./components/ProjectsSection";
-import EmailSection from "./components/EmailSection";
-import Footer from "./components/Footer";
-// import AchievementsSection from "./components/AchievementsSection";
+import Link from "next/link";
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import Profile from "./components/Profile";
+import Publication from "./components/Publication";
+import { SelectedResearch } from "./components/ProjectsSection";
+import { hasGallery } from "./gallery/media";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col bg-[#121212]">
-      <Navbar />
-      <div className="container mt-24 mx-auto px-12 py-4">
-        <HeroSection />
-        {/* <AchievementsSection /> */}
-        <AboutSection />
-        <ProjectsSection />
-        <EmailSection />
-      </div>
-      <Footer />
-    </main>
+    <div className="post">
+      <Profile />
+      <article id="research">
+        <Publication />
+        <SelectedResearch />
+        <section id="personal" aria-labelledby="personal-title">
+          <div id="background">
+            <h2 id="personal-title">outside the lab</h2>
+            <p>
+              I enjoy landscape photography and making time-lapses. I experiment
+              with composition and color grading to express how a place feels to me.
+            </p>
+            {hasGallery && <p><Link href="/gallery">View gallery <ArrowRightIcon aria-hidden="true" /></Link></p>}
+            <p>I’m also a <Link href="/snowboarding">CASI Level 1 snowboard instructor</Link>.</p>
+          </div>
+        </section>
+      </article>
+    </div>
   );
 }
