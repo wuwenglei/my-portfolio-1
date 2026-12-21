@@ -7,20 +7,22 @@ export default function Profile() {
       </header>
       <div className="clearfix bio">
         <p>
-          I’m currently pursuing a{" "}
+          I’m pursuing a{" "}
           <a href="https://www.ri.cmu.edu/education/graduate/msr/">Master of Science in Robotics</a>{" "}
-          at Carnegie Mellon University, advised by{" "}
+          at Carnegie Mellon University, where I’m advised by{" "}
           <a href="https://www.cs.cmu.edu/~ftorre/">Prof. Fernando De la Torre</a>{" "}
           in the <a href="https://www.cmu.edu/cs/humansensing/">Human Sensing Lab</a>.
         </p>
         <p>
-          B.Sc. in Computer Science, <a href="https://www.uottawa.ca/en">University of Ottawa</a>
-          <span className="separator"> · </span>
-          Research advisor <a href="https://paobranco.github.io/">Prof. Paula Branco</a>
+          My research spans 3D computer vision and robot learning. I study how to reconstruct
+          and predict human motion, especially when people interact with objects. I’m also
+          interested in how robots can learn from human behavior to help with everyday tasks.
         </p>
-        <p className="interests">
-          <strong>Research interests</strong>{" "}
-          3D computer vision, human-object interaction, and robot learning
+        <p>
+          I earned my Honours BSc in Computer Science from the{" "}
+          <a href="https://www.uottawa.ca/en">University of Ottawa</a>, where I was fortunate
+          to work with <a href="https://paobranco.github.io/">Prof. Paula Branco</a>{" "}
+          on machine learning for imbalanced data.
         </p>
       </div>
     </>

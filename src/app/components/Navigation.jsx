@@ -8,9 +8,10 @@ import Appearance from "./Appearance";
 
 // Adapted from al-folio's header.liquid. The name replaces the social icons
 // on interior pages and links back to the profile.
-export default function Navigation() {
+export default function Navigation({ hasGallery }) {
   const pathname = usePathname();
   const home = pathname === "/";
+  const pages = hasGallery ? ["/", "/projects", "/gallery"] : ["/", "/projects"];
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
 
@@ -48,11 +49,11 @@ export default function Navigation() {
           </button>
           <div id="navbarNav" className={`collapse navbar-collapse navbar-collapse-main${open ? " show" : ""}`}>
             <ul className="navbar-nav navbar-menu-list">
-              {["/", "/projects"].map((path) => (
+              {pages.map((path) => (
                 <li key={path} className={`nav-item${pathname === path ? " active" : ""}`}>
                   <Link className="nav-link" href={path} onClick={closeMenu}
                     aria-current={pathname === path ? "page" : undefined}>
-                    {path === "/" ? "about" : "projects"}
+                    {path === "/" ? "about" : path.slice(1)}
                   </Link>
                 </li>
               ))}

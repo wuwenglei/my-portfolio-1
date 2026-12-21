@@ -1,6 +1,6 @@
 # Wenglei Wu
 
-[www.wuwenglei.com](https://www.wuwenglei.com) uses an adaptation of [al-folio v1.2](https://github.com/alshedivat/al-folio/tree/v1.2) in the existing Next.js app. The about page lives at `/` and the full gallery at `/projects`.
+[www.wuwenglei.com](https://www.wuwenglei.com) uses an adaptation of [al-folio v1.2](https://github.com/alshedivat/al-folio/tree/v1.2) in the existing Next.js app. The about page lives at `/` and the project list at `/projects`.
 
 ## Development
 
@@ -11,12 +11,29 @@ The contact form posts JSON to `/api/send`. The route reads `MessageAPIKey` on t
 
 ## Content
 
-- `src/app/page.js` puts the profile, publication, selected projects and personal interests on the homepage.
+- `src/app/page.js` puts the profile, publication, selected lab research and personal interests on the homepage.
 - `src/app/components/Profile.jsx` contains the introduction. Edit the profile links in `Navigation.jsx`.
 - `Publication.jsx` pairs the paper and resources with the resampling web app's original plot.
-- `ProjectsSection.jsx` supplies both the homepage previews and the full gallery. The first two entries appear on the homepage. Keep each project's ID stable for incoming links. Images in `public/images/projects` open at full resolution through `ProjectFigure.jsx`.
+- `ProjectsSection.jsx` supplies the lab research links on the homepage and the four groups on `/projects`. Keep each project’s ID stable for incoming links. The `research` array pairs a homepage introduction with a longer description on the projects page.
+- `src/app/snowboarding/page.js` shows the two original images in `public/images/snowboarding`. `ProjectFigure.jsx` handles full-size viewing for the images on the site.
 - `Motion.jsx` shows mean wrist errors at first contact for the course project. The comparison uses three training runs per model and 136 recordings of a held-out participant.
 - `public/Wenglei-Wu-CV.pdf` is the public CV. Its contact link points to `#contact`.
+
+## Adding photos and videos
+
+Place files in `public/gallery` under a folder named with the capture date and an optional place. For example, an album might contain these files.
+
+```text
+public/gallery/2025-09-14 Denali/01 Evening light on the ridge.jpg
+public/gallery/2025-09-14 Denali/02 Clouds above the valley.mp4
+public/gallery/2025-09-14 Denali/02 Clouds above the valley.poster.jpg
+public/gallery/2025-09-14 Denali/02 Clouds above the valley.vtt
+```
+
+- Name each folder `YYYY-MM-DD` or `YYYY-MM-DD Place`. Albums appear newest first, grouped by year. Number filenames to order the media within each album. The title after the number supplies the caption and image alt text.
+- Use JPEG, PNG, WebP, AVIF, MP4 or WebM. The video poster (`.poster.jpg`) and English captions (`.vtt`) are optional. They must share the video’s base name.
+- Run `npm run build` and `npm start` to check `/gallery`. The navigation and homepage links appear automatically when the first album contains media.
+- All files in `public` are downloadable, including metadata. Export web copies and remove any location data you want to keep private before committing.
 
 ## Theme and attribution
 

@@ -1,13 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import ProjectFigure from "./ProjectFigure";
 import Motion from "./Motion";
 
-const projects = [
+const studies = [
   {
     id: "bike-sharing",
-    name: "Shared Bike Demand in Washington, D.C.",
+    name: "Bike demand in Washington, D.C.",
+    lead: "Zhenliang Ma",
     src: "/images/projects/bl-lyft/od-line.png",
     width: 2560,
     height: 1289,
@@ -18,7 +18,8 @@ const projects = [
   },
   {
     id: "low-light",
-    name: "Object Detection in the Low-Light Environment",
+    name: "Object detection in low light",
+    lead: "Piotr Świerczyński",
     src: "/images/projects/bl-microsoft/comparison-original-dce-car.png",
     width: 1280,
     height: 720,
@@ -28,6 +29,9 @@ const projects = [
       Code: "https://github.com/wuwenglei/dce-yolov5",
     },
   },
+];
+
+const software = [
   {
     id: "my-store",
     name: "My Store",
@@ -51,44 +55,58 @@ const projects = [
   },
 ];
 
-export function SelectedProjects() {
+const research = [
+  {
+    id: "avatars",
+    title: "3D human avatars from a single camera",
+    intro: "I combined body and hand tracking to keep an avatar’s hands aligned with its arms as it moves.",
+    detail: (
+      <>
+        With <a href="https://alejandroamat.me/">Alejandro Amat Payá</a>, I worked on a system
+        that builds a 3D avatar from one video and animates it with motion from another.
+        I combined body poses from CameraHMR and hand poses from Hamba in a single SMPL-X model,
+        aligned the two at the wrists, and smoothed the motion across frames.
+      </>
+    ),
+  },
+];
+
+export function SelectedResearch() {
   return (
-    <section className="selected-projects" id="projects" aria-labelledby="projects-heading">
+    <section className="selected-research" id="projects" aria-labelledby="research-heading">
       <div className="section-heading">
-        <h2 id="projects-heading">selected projects</h2>
+        <h2 id="research-heading">lab research</h2>
         <Link href="/projects">all projects <ArrowRightIcon aria-hidden="true" /></Link>
       </div>
-      <div className="row">
-        {projects.slice(0, 2).map(({ id, name, src, height, width }) => (
-          <Link key={id} href={`/projects#${id}`} className="col project-link">
-            <Image src={src} width={width} height={height} alt="" sizes="(max-width: 575px) 94vw, 440px" />
-            {name}
-          </Link>
+      <div className="research-list">
+        {research.map(({ id, title, intro }) => (
+          <article key={id}>
+            <h3><Link href={`/projects#${id}`}>{title} <ArrowRightIcon aria-hidden="true" /></Link></h3>
+            <p>{intro}</p>
+          </article>
         ))}
       </div>
     </section>
   );
 }
 
-// Port of al-folio's projects.liquid with separate image and resource links.
-function ProjectCard({ project }) {
-  const { id, name, links, ...figure } = project;
+function ProjectRow({ project }) {
+  const { id, name, lead, links, ...figure } = project;
   return (
-    <div className="col" id={id}>
-      <article className="card hoverable" aria-labelledby={`${id}-title`}>
-        <ProjectFigure {...figure} sizes="(max-width: 700px) 94vw, 440px" />
-        <div className="card-body">
-          <h3 className="card-title" id={`${id}-title`}>{name}</h3>
-          <div className="resources">
-            {Object.entries(links).map(([label, href]) => (
-              <a key={label} href={href} aria-label={`${label} for ${name}`}>
-                {label} <ArrowUpRightIcon aria-hidden="true" />
-              </a>
-            ))}
-          </div>
+    <article id={id} className="project-row">
+      <ProjectFigure {...figure} sizes="(max-width: 575px) 96px, 150px" />
+      <div>
+        <h3>{name}</h3>
+        {lead && <p>Project lead · {lead}</p>}
+        <div className="resources">
+          {Object.entries(links).map(([label, href]) => (
+            <a key={label} href={href} aria-label={`${label} for ${name}`}>
+              {label} <ArrowUpRightIcon aria-hidden="true" />
+            </a>
+          ))}
         </div>
-      </article>
-    </div>
+      </div>
+    </article>
   );
 }
 
@@ -98,26 +116,35 @@ export default function ProjectsSection() {
       <section id="research" aria-labelledby="lab">
         <h2 id="lab" className="category">
           <a href="https://www.cmu.edu/cs/humansensing/">Human Sensing Lab <ArrowUpRightIcon aria-hidden="true" /></a>
+          <span>Carnegie Mellon University</span>
         </h2>
-        <ul className="lab-topics">
-          <li>Robot manipulation safety</li>
-          <li>3D human reconstruction</li>
-        </ul>
+        {research.map(({ id, title, detail }) => (
+          <article className="lab-project" id={id} key={id}>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+          </article>
+        ))}
       </section>
-      <section aria-labelledby="other-projects">
-        <h2 id="other-projects" className="category">data, vision &amp; software</h2>
-        <div className="row row-cols-1 row-cols-md-2">
-          {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
+      <section aria-labelledby="supervised">
+        <h2 id="supervised" className="category">supervised projects</h2>
+        <div className="project-pair">
+          {studies.map(project => <ProjectRow key={project.id} project={project} />)}
         </div>
       </section>
       <section className="course-list" aria-labelledby="coursework">
-        <h2 id="coursework" className="category">course projects</h2>
+        <h2 id="coursework" className="category">course projects <span>Carnegie Mellon University</span></h2>
         <Motion />
         <a className="cloth" href="https://github.com/wuwenglei/cloth3d-ipc-xpbd">
           <span>Avatar-driven cloth benchmark</span>
           <span>Physics-Based Animation</span>
           <ArrowUpRightIcon aria-hidden="true" />
         </a>
+      </section>
+      <section aria-labelledby="software">
+        <h2 id="software" className="category">software</h2>
+        <div className="project-pair software">
+          {software.map(project => <ProjectRow key={project.id} project={project} />)}
+        </div>
       </section>
     </div>
   );

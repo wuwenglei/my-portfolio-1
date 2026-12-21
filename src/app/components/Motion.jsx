@@ -10,7 +10,7 @@ export default function Motion() {
   return (
     <details className="course-project" id="motion">
       <summary>
-        <span>Human motion forecasting</span>
+        <span>Object-conditioned human motion forecasting</span>
         <span>Learning for 3D Vision</span>
         <PlusIcon aria-hidden="true" />
       </summary>
